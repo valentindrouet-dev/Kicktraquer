@@ -1,6 +1,6 @@
 'use client';
 
-import Image from 'next/image';
+import CoverImage from './CoverImage';
 import { Campagne } from '@/types';
 import { ExternalLink, Pencil, Truck } from 'lucide-react';
 import { SortField } from './CampagneTable';
@@ -148,19 +148,18 @@ export default function CampagneCard({ campagne, size, sortField, onClick, onEdi
         className="relative bg-gradient-to-br from-slate-100 to-slate-200"
         style={{ height: `${imageHeight}px` }}
       >
-        {campagne.imageUrl ? (
-          <Image
-            src={campagne.imageUrl}
-            alt={campagne.nomJeu}
-            fill
-            className="object-cover"
-            sizes={`${cardWidth}px`}
-          />
-        ) : (
-          <div className="w-full h-full flex items-center justify-center text-slate-400">
-            <span className={isMinimalMode ? 'text-2xl' : 'text-4xl'}>🎮</span>
-          </div>
-        )}
+        <CoverImage
+          src={campagne.imageUrl}
+          alt={campagne.nomJeu}
+          fill
+          className="object-cover"
+          sizes={`${cardWidth}px`}
+          fallback={
+            <div className="w-full h-full flex items-center justify-center text-slate-400">
+              <span className={isMinimalMode ? 'text-2xl' : 'text-4xl'}>🎮</span>
+            </div>
+          }
+        />
         {/* Badge statut - caché en mode mini */}
         {!isMinimalMode && (
           <div className="absolute top-2 left-2 flex items-center gap-1">

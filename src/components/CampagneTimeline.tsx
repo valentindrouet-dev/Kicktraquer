@@ -2,7 +2,7 @@
 
 import { useMemo } from 'react';
 import { Campagne } from '@/types';
-import Image from 'next/image';
+import CoverImage from './CoverImage';
 import { Package, Truck } from 'lucide-react';
 
 interface CampagneTimelineProps {
@@ -176,19 +176,18 @@ export default function CampagneTimeline({ campagnes, onCampagneClick, onEdit }:
                               className="w-14 h-14 rounded-lg overflow-hidden border-2 border-slate-200 hover:border-primary-500 transition-colors shadow-sm"
                               style={{ backgroundColor: getBackgroundColor(campagne.propriete) }}
                             >
-                              {campagne.imageUrl ? (
-                                <Image
-                                  src={campagne.imageUrl}
-                                  alt={campagne.nomJeu}
-                                  width={56}
-                                  height={56}
-                                  className="w-full h-full object-cover"
-                                />
-                              ) : (
-                                <div className="w-full h-full flex items-center justify-center">
-                                  <Package className="w-5 h-5 text-slate-400" />
-                                </div>
-                              )}
+                              <CoverImage
+                                src={campagne.imageUrl}
+                                alt={campagne.nomJeu}
+                                width={56}
+                                height={56}
+                                className="w-full h-full object-cover"
+                                fallback={
+                                  <div className="w-full h-full flex items-center justify-center">
+                                    <Package className="w-5 h-5 text-slate-400" />
+                                  </div>
+                                }
+                              />
                             </div>
 
                             {/* Indicateur frais de port non payés */}
@@ -263,19 +262,18 @@ export default function CampagneTimeline({ campagnes, onCampagneClick, onEdit }:
                     className="w-14 h-14 rounded-lg overflow-hidden border-2 border-slate-200 hover:border-primary-500 transition-colors shadow-sm"
                     style={{ backgroundColor: getBackgroundColor(campagne.propriete) }}
                   >
-                    {campagne.imageUrl ? (
-                      <Image
-                        src={campagne.imageUrl}
-                        alt={campagne.nomJeu}
-                        width={56}
-                        height={56}
-                        className="w-full h-full object-cover"
-                      />
-                    ) : (
-                      <div className="w-full h-full flex items-center justify-center">
-                        <Package className="w-5 h-5 text-slate-400" />
-                      </div>
-                    )}
+                    <CoverImage
+                      src={campagne.imageUrl}
+                      alt={campagne.nomJeu}
+                      width={56}
+                      height={56}
+                      className="w-full h-full object-cover"
+                      fallback={
+                        <div className="w-full h-full flex items-center justify-center">
+                          <Package className="w-5 h-5 text-slate-400" />
+                        </div>
+                      }
+                    />
                   </div>
 
                   {!campagne.fraisPortPayes && (

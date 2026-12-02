@@ -3,6 +3,7 @@
 import React, { useState } from 'react';
 import { Campagne } from '@/types';
 import { Pencil, ExternalLink, Truck, ChevronUp, ChevronDown, ChevronsUpDown, Settings2, Check } from 'lucide-react';
+import CoverImage from './CoverImage';
 
 export type SortField = 'nomJeu' | 'editeur' | 'plateforme' | 'prixPledge' | 'dateAjout' | 'livraison' | 'langue' | 'financementTotal' | 'statut' | 'niveauPledge' | 'fraisPort' | 'totalPaye' | 'propriete' | 'nombreFigurines' | 'dateFinCampagne' | 'totalDu' | 'prixRevente';
 type SortOrder = 'asc' | 'desc';
@@ -181,17 +182,18 @@ export default function CampagneTable({
         return (
           <td key={column.id} className="py-3 px-4">
             <div className="flex items-center gap-3">
-              {campagne.imageUrl ? (
-                <img
-                  src={campagne.imageUrl}
-                  alt={campagne.nomJeu}
-                  className="w-10 h-10 rounded object-cover"
-                />
-              ) : (
-                <div className="w-10 h-10 rounded bg-slate-100 flex items-center justify-center text-lg">
-                  🎮
-                </div>
-              )}
+              <CoverImage
+                src={campagne.imageUrl}
+                alt={campagne.nomJeu}
+                width={40}
+                height={40}
+                className="w-10 h-10 rounded object-cover"
+                fallback={
+                  <div className="w-10 h-10 rounded bg-slate-100 flex items-center justify-center text-lg">
+                    🎮
+                  </div>
+                }
+              />
               <div>
                 <p className="font-medium text-slate-800">{campagne.nomJeu}</p>
                 {campagne.langue && (

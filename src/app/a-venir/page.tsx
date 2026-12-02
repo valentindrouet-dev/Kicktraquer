@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, useEffect } from 'react';
-import Image from 'next/image';
+import CoverImage from '@/components/CoverImage';
 import Header from '@/components/Header';
 import { JeuAVenir } from '@/types';
 import { getJeuxAVenir, addJeuAVenir, updateJeuAVenir, deleteJeuAVenir } from '@/lib/storage';
@@ -183,18 +183,17 @@ export default function AVenirPage() {
                   className="relative aspect-square bg-gradient-to-br from-cyan-50 to-cyan-100 rounded-lg border border-slate-200 overflow-hidden hover:shadow-lg transition-shadow cursor-pointer group"
                 >
                   {/* Image de fond */}
-                  {jeu.imageUrl ? (
-                    <Image
-                      src={jeu.imageUrl}
-                      alt={jeu.nomJeu}
-                      fill
-                      className="object-cover"
-                    />
-                  ) : (
-                    <div className="w-full h-full flex items-center justify-center">
-                      <span className="text-5xl">🎲</span>
-                    </div>
-                  )}
+                  <CoverImage
+                    src={jeu.imageUrl}
+                    alt={jeu.nomJeu}
+                    fill
+                    className="object-cover"
+                    fallback={
+                      <div className="w-full h-full flex items-center justify-center">
+                        <span className="text-5xl">🎲</span>
+                      </div>
+                    }
+                  />
 
                   {/* Badge countdown ou année */}
                   <div className={`absolute top-1.5 left-1.5 px-1.5 py-0.5 rounded-full text-[10px] font-medium ${

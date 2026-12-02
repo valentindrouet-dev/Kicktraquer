@@ -1,6 +1,6 @@
 'use client';
 
-import Image from 'next/image';
+import CoverImage from './CoverImage';
 import { X, ExternalLink, Calendar, CreditCard, Package, Tag, Building, Globe, User, Truck, TrendingUp, ChevronLeft, ChevronRight } from 'lucide-react';
 import { useEffect, useCallback } from 'react';
 import { Campagne } from '@/types';
@@ -125,12 +125,17 @@ export default function CampagneDetails({ campagne, onClose, onEdit, onToggleDej
         {/* Header avec image */}
         <div className="relative">
           {campagne.imageUrl ? (
-            <div className="relative h-64 w-full">
-              <Image
+            <div className="relative h-64 w-full bg-gradient-to-br from-slate-200 to-slate-300 rounded-t-xl">
+              <CoverImage
                 src={campagne.imageUrl}
                 alt={campagne.nomJeu}
                 fill
                 className="object-cover rounded-t-xl"
+                fallback={
+                  <div className="h-full flex items-center justify-center">
+                    <span className="text-8xl">🎮</span>
+                  </div>
+                }
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent rounded-t-xl" />
             </div>
