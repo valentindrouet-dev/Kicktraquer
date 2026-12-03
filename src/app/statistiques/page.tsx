@@ -21,6 +21,7 @@ export default function StatistiquesPage() {
   const [selectedStatut, setSelectedStatut] = useState<string>('');
   const [selectedPropriete, setSelectedPropriete] = useState<string>('');
   const [selectedLangue, setSelectedLangue] = useState<string>('');
+  const [selectedAnnee, setSelectedAnnee] = useState<string>(''); // année de fin de campagne
 
   const loadData = useCallback(async () => {
     setIsLoading(true);
@@ -57,13 +58,15 @@ export default function StatistiquesPage() {
     if (selectedStatut) result = result.filter((c) => c.statut === selectedStatut);
     if (selectedPropriete) result = result.filter((c) => (c.propriete || 'Perso') === selectedPropriete);
     if (selectedLangue) result = result.filter((c) => c.langue === selectedLangue);
+    if (selectedAnnee) result = result.filter((c) => c.dateFinCampagne && new Date(c.dateFinCampagne).getFullYear() === Number(selectedAnnee));
     return result;
-  }, [campagnes, selectedPlateforme, selectedStatut, selectedPropriete, selectedLangue]);
+  }, [campagnes, selectedPlateforme, selectedStatut, selectedPropriete, selectedLangue, selectedAnnee]);
 
   // Valeurs uniques pour les filtres
   const plateformesUtilisees = useMemo(() => Array.from(new Set(campagnes.map((c) => c.plateforme))).sort(), [campagnes]);
   const statutsUtilises = useMemo(() => Array.from(new Set(campagnes.map((c) => c.statut))).sort(), [campagnes]);
   const proprietesUtilisees = useMemo(() => Array.from(new Set(campagnes.map((c) => c.propriete || 'Perso'))).sort(), [campagnes]);
+  const anneesDisponibles = useMemo(() => Array.from(new Set(campagnes.filter((c) => c.dateFinCampagne).map((c) => new Date(c.dateFinCampagne!).getFullYear()))).sort((a, b) => b - a), [campagnes]);
   const languesUtilisees = useMemo(() => Array.from(new Set(campagnes.map((c) => c.langue).filter(Boolean))).sort() as string[], [campagnes]);
 
   // Statistiques calculées
@@ -341,13 +344,24 @@ export default function StatistiquesPage() {
       <main className="max-w-7xl mx-auto px-3 sm:px-4 lg:px-6 py-4">
         <div className="flex items-center justify-between mb-4">
           <h1 className="text-xl font-bold text-slate-800">Statistiques</h1>
-          <select
-            value={deviseAffichage}
-            onChange={(e) => setDeviseAffichage(e.target.value)}
-            className="px-2 py-1 text-sm border border-slate-300 rounded-lg"
-          >
-            {parametres.devises.map((d) => <option key={d} value={d}>{d}</option>)}
-          </select>
+          <div className="flex items-center gap-2">
+            <select
+              value={selectedAnnee}
+              onChange={(e) => setSelectedAnnee(e.target.value)}
+              className={`px-2 py-1 text-sm border rounded-lg ${selectedAnnee ? 'border-primary-500 bg-primary-50 text-primary-700 font-medium' : 'border-slate-300'}`}
+              title="Année de fin de campagne"
+            >
+              <option value="">Toutes les années</option>
+              {anneesDisponibles.map((a) => <option key={a} value={a}>{a}</option>)}
+            </select>
+            <select
+              value={deviseAffichage}
+              onChange={(e) => setDeviseAffichage(e.target.value)}
+              className="px-2 py-1 text-sm border border-slate-300 rounded-lg"
+            >
+              {parametres.devises.map((d) => <option key={d} value={d}>{d}</option>)}
+            </select>
+          </div>
         </div>
 
         {/* Filtres */}
